@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dota 2 Helper</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="shell">
+		<canvas id="particles" aria-hidden="true"></canvas>
+
+		<header class="titlebar" id="drag-region">
+			<div class="brand">
+				<span class="brand-icon">D</span>
+				<span class="logo">Dota 2 Helper</span>
+			</div>
+
+			<div class="window-controls">
+				<button type="button" onclick="minimizeApp()" title="Свернуть" aria-label="Свернуть">—</button>
+				<button type="button" onclick="hideApp()" title="Скрыть (Insert)" aria-label="Скрыть">◉</button>
+				<button type="button" class="close" onclick="closeApp()" title="Закрыть" aria-label="Закрыть">✕</button>
+			</div>
+		</header>
+
+		<main class="content">
+			<section class="settings-panel" id="settings-panel">
+				<div class="panel-inner" id="panel-inner">
+
+					<!-- ===== ГЛАВНОЕ МЕНЮ ===== -->
+					<div class="screen" id="screen-home">
+						<button type="button" class="menu-btn" onclick="showScreen('farm')">
+							<span class="menu-icon">⚔</span>
+							<span class="menu-text">Farm Helper</span>
+							<span class="menu-chevron">›</span>
+						</button>
+
+						<button type="button" class="menu-btn" onclick="showScreen('settings')">
+							<span class="menu-icon">⚙</span>
+							<span class="menu-text">Настройки</span>
+							<span class="menu-chevron">›</span>
+						</button>
+
+						<button type="button" class="menu-btn update-btn" id="update-btn" hidden onclick="installUpdate()">
+							<span class="menu-icon">⬆</span>
+							<span class="menu-text" id="update-text">Обновить</span>
+							<span class="menu-chevron">›</span>
+						</button>
+
+						<div class="version">v1.0.0</div>
+					</div>
+
+					<!-- ===== FARM HELPER ===== -->
+					<div class="screen" id="screen-farm" hidden>
+						<div class="screen-head">
+							<button type="button" class="back-btn" onclick="showScreen('home')">‹ Назад</button>
+							<h1>Farm Helper</h1>
+						</div>
+
+						<div class="row">
+							<label for="hero-select">Герой</label>
+							<select id="hero-select">
+								<option value="Meepo">Meepo</option>
+								<option value="Terrorblade">Terrorblade</option>
+								<option value="Naga Siren">Naga Siren</option>
+							</select>
+						</div>
+
+						<div class="row bind-row">
+							<label for="bind-input">Бинд фарма</label>
+							<input type="text"
+								   id="bind-input"
+								   placeholder="Нажмите для записи"
+								   readonly
+								   autocomplete="off"
+								   aria-describedby="bind-hint">
+						</div>
+						<div class="field-hint" id="bind-hint" aria-live="polite">
+							Нажмите на поле, затем нажмите нужную клавишу
+						</div>
+
+						<div class="row">
+							<label for="level-slider">
+								Уровень <span class="value-pill" id="level-val">1</span>
+							</label>
+							<input type="range" id="level-slider" min="1" max="30" value="1">
+						</div>
+
+						<div class="row">
+							<label for="farm-toggle">Разрешить фарм</label>
+							<label class="switch">
+								<input type="checkbox" id="farm-toggle">
+								<span class="slider round"></span>
+							</label>
+						</div>
+
+						<div class="row manta-row" id="manta-row" style="display: none;">
+							<label for="manta-key">Авто-Манта</label>
+							<div class="manta-controls">
+								<input type="text"
+									   id="manta-key"
+									   placeholder="C"
+									   maxlength="1"
+									   aria-label="Клавиша Манты">
+								<label class="switch">
+									<input type="checkbox" id="manta-toggle" checked>
+									<span class="slider round"></span>
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<!-- ===== НАСТРОЙКИ (ВНЕШНИЙ ВИД) ===== -->
+					<div class="screen" id="screen-settings" hidden>
+						<div class="screen-head">
+							<button type="button" class="back-btn" onclick="showScreen('home')">‹ Назад</button>
+							<h1>Настройки</h1>
+						</div>
+
+						<div class="row">
+							<label for="theme-select">Тема</label>
+							<select id="theme-select">
+								<option value="glass">Liquid Glass</option>
+								<option value="dark">Тёмная</option>
+								<option value="neon">Неон</option>
+								<option value="cosmos">Космос</option>
+								<option value="aurora">Северное сияние</option>
+								<option value="light">Светлая</option>
+								<option value="matrix">Матрица</option>
+							</select>
+						</div>
+
+						<div class="row">
+							<label for="accent-color">Цвет акцента</label>
+							<input type="color" id="accent-color" value="#8b5cf6">
+						</div>
+
+						<div class="row">
+							<label for="opacity-slider">Прозрачность</label>
+							<input type="range" id="opacity-slider" min="30" max="100" value="85">
+						</div>
+
+						<div class="row">
+							<label for="glow-toggle">Свечение</label>
+							<label class="switch">
+								<input type="checkbox" id="glow-toggle" checked>
+								<span class="slider round"></span>
+							</label>
+						</div>
+
+						<div class="row">
+							<label for="anim-select">Анимация фона</label>
+							<select id="anim-select">
+								<option value="particles">Частицы</option>
+								<option value="none">Выключена</option>
+							</select>
+						</div>
+					</div>
+
+					<!-- ===== КНОПКА ПРИМЕНИТЬ (на внутренних экранах) ===== -->
+					<div class="footer" id="footer" hidden>
+						<button class="action-btn" type="button" onclick="applySettings()">
+							<span>Применить настройки</span>
+							<span class="button-arrow">→</span>
+						</button>
+
+						<div class="status" id="status-text" role="status" aria-live="polite">
+							Готово
+						</div>
+					</div>
+
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

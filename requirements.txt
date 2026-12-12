@@ -1,0 +1,7 @@
+# Dota 2 Helper — зависимости
+PyQt6>=6.6
+pynput>=1.7.7
+mss>=10.0
+opencv-python>=4.7
+numpy>=1.24
+pywin32>=305
